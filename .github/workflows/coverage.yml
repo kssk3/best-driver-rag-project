@@ -35,7 +35,7 @@ jobs:
         run: echo 'Python environment synced. No test files exist yet; functional tests and coverage were not run.' >> "$GITHUB_STEP_SUMMARY"
       - run: uv run --locked python -m pytest tests --cov --cov-config=.coveragerc --cov-report=xml:coverage.xml
         if: hashFiles('tests/**/test_*.py', 'tests/**/*_test.py') != ''
-      - uses: codecov/codecov-action@v7.1.1
+      - uses: codecov/codecov-action@v7.2.0
         if: hashFiles('tests/**/test_*.py', 'tests/**/*_test.py') != '' && github.actor != 'dependabot[bot]' && (github.event_name == 'push' || (github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.user.login != 'dependabot[bot]'))
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
